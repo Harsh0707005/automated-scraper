@@ -1,0 +1,8 @@
+venv/
+*.json
+!product_identifiers.json
+*.txt
+!requirements.txt
+*.html
+*.log
+*.csv
