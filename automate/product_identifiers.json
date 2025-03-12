@@ -90,5 +90,97 @@
         },
         "product_category": "Apparel",
         "product_subcategory": "nav.breadcrumbs li *::text"
+    },
+    "www.clubmonaco.com": {
+        "loads_with_js": false,
+        "site_name": "Club Monaco",
+        "product_page_validator": "div.container div.product",
+        "product_id": "response.url.split('/')[-1]",
+        "product_url": "response.url",
+        "product_unique_id": "",
+        "product_brand_name": "",
+        "product_name": "h1.product-title *::text",
+        "product_price": "price-list.price-list--product *::text",
+        "product_images": ".product-gallery__carousel img::attr(src)",
+        "product_description": "div.product-info__block-item *::text",
+        "product_country": {
+            "country_id": "102",
+            "country_name": "India",
+            "country_code": "IN",
+            "currency": "INR",
+            "currency_symbol": "₹",
+            "mobile_code": "+91"
+        },
+        "product_category": "Apparel",
+        "product_subcategory": "li.breadcrumb__list-item:nth-last-of-type(1) a::text"
+    },
+    "www.passenger-clothing.com": {
+        "loads_with_js": false,
+        "site_name": "Passenger Clothing",
+        "product_page_validator": "div.product",
+        "product_id": "response.url.split('/')[-1]",
+        "product_url": "response.url",
+        "product_unique_id": "",
+        "product_brand_name": "",
+        "product_name": "div.product__title>h1::text",
+        "product_price": "span.price-item *::text",
+        "product_images": "ul.product__media-list img::attr(src)",
+        "product_description": "div#productDetails *::text",
+        "product_country": {
+            "country_id": "236",
+            "country_name": "United Kingdom",
+            "country_code": "GB",
+            "currency": "GBP",
+            "currency_symbol": "£",
+            "mobile_code": "+44"
+        },
+        "product_category": "Apparel",
+        "product_subcategory": "ol.breadcrumbs__list li a::text"
+    },
+    "www.billabong.com": {
+        "loads_with_js": true,
+        "site_name": "Billa Bong",
+        "product_page_validator": "section.product-essentials",
+        "product_id": "response.url.split('/')[-1]",
+        "product_url": "response.url",
+        "product_unique_id": "",
+        "product_brand_name": "",
+        "product_name": "h1.essentials__liquid_title::text",
+        "product_price": "span.product-essentials__price-current *::text",
+        "product_images": "div.product-gallery__wrapper img::attr(src)",
+        "product_description": "div.accordion-panel *::text",
+        "product_country": {
+            "country_id": "239",
+            "country_name": "United States",
+            "country_code": "US",
+            "currency": "USD",
+            "currency_symbol": "$",
+            "mobile_code": "+1"
+        },
+        "product_category": "Apparel",
+        "product_subcategory": "div.product-essentials__breadcrumbs *::text"
+    },
+    "www.gap.com": {
+        "loads_with_js": false,
+        "site_name": "Gap",
+        "product_page_validator": "div#product",
+        "product_id": "response.url.split('/')[-1]",
+        "product_url": "response.url",
+        "product_unique_id": "",
+        "product_brand_name": "",
+        "product_name": "h1.sitewide-d0up3q::text",
+        "product_price": "span.pdp-pricing__selected *::text",
+        "product_images": "div.sitewide-1apv8g7 img::attr(src)",
+        "product_description": "div.sitewide-1e07b82 *::text",
+        "product_country": {
+            "country_id": "239",
+            "country_name": "United States",
+            "country_code": "US",
+            "currency": "USD",
+            "currency_symbol": "$",
+            "mobile_code": "+1"
+        },
+        "product_category": "Apparel",
+        "product_subcategory": "nav.sitewide-1ia3vo4 a::text"
     }
 }

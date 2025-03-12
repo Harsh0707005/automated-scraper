@@ -9,7 +9,7 @@ from pathlib import Path
 class AutomatedScraper(scrapy.Spider):
     name = "automate"
 
-    start_urls = ["https://www.maybelline.com"]
+    start_urls = ["https://www.gap.com"]
 
     visited_links = set()
 
@@ -20,7 +20,7 @@ class AutomatedScraper(scrapy.Spider):
                               "https": "scrapy_playwright.handler.ScrapyPlaywrightDownloadHandler"},
         "TWISTED_REACTOR": "twisted.internet.asyncioreactor.AsyncioSelectorReactor",
         "PLAYWRIGHT_DEFAULT_NAVIGATION_TIMEOUT": 60000,
-        "CONCURRENT_REQUESTS": 50
+        "CONCURRENT_REQUESTS": 10
     }
 
     def __init__(self, *args, **kwargs):
@@ -49,19 +49,8 @@ class AutomatedScraper(scrapy.Spider):
                 meta = {
                     "playwright": True,
                     "playwright_page_wait_until": "networkidle",
-                    # "playwright_page_function": self.infinite_scroll
                 } if website_identifiers.get("loads_with_js") else {}
                 yield response.follow(direction_link, self.parse, meta=meta)
-
-    # async def infinite_scroll(page):
-    #     previous_height = await page.evaluate("document.body.scrollHeight")
-    #     while True:
-    #         await page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-    #         await page.wait_for_timeout(2000)
-    #         new_height = await page.evaluate("document.body.scrollHeight")
-    #         if new_height == previous_height:
-    #             break
-    #         previous_height = new_height
 
     async def is_product_page(self, response):
         netloc = urlparse(response.url).netloc
@@ -96,9 +85,9 @@ class AutomatedScraper(scrapy.Spider):
             if website_identifiers.get("product_brand_name") else ""
         )
 
-        item["product_description"] = (
+        item["product_description"] = " ".join((
             "".join(response.css(website_identifiers["product_description"]).getall()).strip()
-            if website_identifiers.get("product_description") else ""
+            if website_identifiers.get("product_description") else "").split()
         )
 
         item["product_price"] = (
@@ -115,8 +104,9 @@ class AutomatedScraper(scrapy.Spider):
 
         def extract_with_fallback(response, selector_or_value):
             if isinstance(selector_or_value, str) and "::" in selector_or_value:
-                return response.css(selector_or_value).get(default="").strip()
+                return " ".join(" ".join(response.css(selector_or_value).getall()).split()).strip()  # Ensure proper spacing
             return selector_or_value
+
 
         item["product_category"] = extract_with_fallback(response, website_identifiers.get("product_category", ""))
         item["product_subcategory"] = extract_with_fallback(response, website_identifiers.get("product_subcategory", ""))

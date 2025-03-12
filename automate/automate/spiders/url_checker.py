@@ -24,7 +24,7 @@ class UrlCheckerSpider(scrapy.Spider):
     def parse(self, response):
         if response.status == 200:
             with open("successful_urls.txt", "a", encoding="utf-8") as file:
-                file.write(f"{response.url} \t {response.status} \n")
+                file.write(f"{response.url}\n")
 
     def handle_failure(self, failure):
         self.logger.error(f"Request failed: {failure.request.url}")
