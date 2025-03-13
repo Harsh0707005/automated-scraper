@@ -389,5 +389,97 @@
         },
         "product_category": "Apparel",
         "product_subcategory": "div.product-full__breadcrumb *::text"
+    },
+    "www.diptyqueparis.com": {
+        "loads_with_js": false,
+        "site_name": "DiptyQueParis",
+        "product_page_validator": "div.product",
+        "product_id": "response.url.split('/')[-1]",
+        "product_url": "response.url",
+        "product_unique_id": "",
+        "product_brand_name": "",
+        "product_name": "div.product-name *::text",
+        "product_price": "div.product__price::text",
+        "product_images": "div.product__product-gallery img::attr(src)",
+        "product_description": "div.product__short-description *::text",
+        "product_country": {
+            "country_id": "239",
+            "country_name": "United States",
+            "country_code": "US",
+            "currency": "USD",
+            "currency_symbol": "$",
+            "mobile_code": "+1"
+        },
+        "product_category": "Apparel",
+        "product_subcategory": "ol.sf-breadcrumbs__list *::text"
+    },
+    "www.revlon.com": {
+        "loads_with_js": false,
+        "site_name": "Revlon",
+        "product_page_validator": "h1.product-single__title",
+        "product_id": "response.url.split('/')[-1]",
+        "product_url": "response.url",
+        "product_unique_id": "",
+        "product_brand_name": "",
+        "product_name": "h1.product-single__title::text",
+        "product_price": "span[data-product-price]::text",
+        "product_images": "div.product__thumbs--scroller img::attr(src)",
+        "product_description": "div.additional-product-info__content.additional-product-info__description-content *::text",
+        "product_country": {
+            "country_id": "239",
+            "country_name": "United States",
+            "country_code": "US",
+            "currency": "USD",
+            "currency_symbol": "$",
+            "mobile_code": "+1"
+        },
+        "product_category": "Cosmetics",
+        "product_subcategory": ""
+    },
+    "www.shiseido.com": {
+        "loads_with_js": false,
+        "site_name": "Shiseido",
+        "product_page_validator": "div.product-info-container",
+        "product_id": "response.url.split('/')[-1]",
+        "product_url": "response.url",
+        "product_unique_id": "",
+        "product_brand_name": "",
+        "product_name": "h1.product-name.main-product::text",
+        "product_price": "span.salesprice::text",
+        "product_images": "div.product-thumbnail__container img::attr(src)",
+        "product_description": "div.accordion-tab1-content.accordion-content *::text",
+        "product_country": {
+            "country_id": "239",
+            "country_name": "United States",
+            "country_code": "US",
+            "currency": "USD",
+            "currency_symbol": "$",
+            "mobile_code": "+1"
+        },
+        "product_category": "Cosmetics",
+        "product_subcategory": "div.product-category-name::text"
+    },
+    "www.tomfordbeauty.com": {
+        "loads_with_js": false,
+        "site_name": "Tom Ford",
+        "product_page_validator": "div.product-details",
+        "product_id": "response.url.split('/')[-1]",
+        "product_url": "response.url",
+        "product_unique_id": "",
+        "product_brand_name": "",
+        "product_name": "h1.product-details-title::text",
+        "product_price": "span.product-details-price-recommended *::text",
+        "product_images": "div.swiper-wrapper img::attr(src)",
+        "product_description": "div.accordion-content *::text",
+        "product_country": {
+            "country_id": "239",
+            "country_name": "United States",
+            "country_code": "US",
+            "currency": "USD",
+            "currency_symbol": "$",
+            "mobile_code": "+1"
+        },
+        "product_category": "Cosmetics",
+        "product_subcategory": "ol.breadcrumbs-container-class *::text"
     }
 }
