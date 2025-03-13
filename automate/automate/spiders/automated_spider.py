@@ -9,7 +9,7 @@ from pathlib import Path
 class AutomatedScraper(scrapy.Spider):
     name = "automate"
 
-    start_urls = ["https://www.gap.com"]
+    start_urls = ["https://www.bobbibrowncosmetics.com/product/13996/126179/palettes-and-sets/boost-your-base-vitamin-enriched-set"]
 
     visited_links = set()
 
@@ -19,7 +19,7 @@ class AutomatedScraper(scrapy.Spider):
         "DOWNLOAD_HANDLERS": {"http": "scrapy_playwright.handler.ScrapyPlaywrightDownloadHandler",
                               "https": "scrapy_playwright.handler.ScrapyPlaywrightDownloadHandler"},
         "TWISTED_REACTOR": "twisted.internet.asyncioreactor.AsyncioSelectorReactor",
-        "PLAYWRIGHT_DEFAULT_NAVIGATION_TIMEOUT": 60000,
+        "PLAYWRIGHT_DEFAULT_NAVIGATION_TIMEOUT": 30000,
         "CONCURRENT_REQUESTS": 10
     }
 
@@ -91,7 +91,7 @@ class AutomatedScraper(scrapy.Spider):
         )
 
         item["product_price"] = (
-            "".join(list(set(response.css(website_identifiers["product_price"]).getall()))).strip()
+            "".join(list(set(response.css(website_identifiers["product_price"]).getall()))[0]).strip()
             if website_identifiers.get("product_price") else ""
         )
 
