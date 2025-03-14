@@ -9,7 +9,7 @@ from pathlib import Path
 class AutomatedScraper(scrapy.Spider):
     name = "automate"
 
-    start_urls = ["https://www.tomfordbeauty.com/product/lost-cherry-eau-de-parfum"]
+    start_urls = ["https://shop.frankfurt-airport.com/en-US/product/absolut-vodka-citron-40-1l_40a99a4f3f8bcded"]
 
     visited_links = set()
 
@@ -75,10 +75,8 @@ class AutomatedScraper(scrapy.Spider):
             if website_identifiers.get("product_name") else ""
         )
 
-        item["product_unique_id"] = (
-            (response.css(website_identifiers["product_unique_id"]).get(default="") or "").strip()
-            if website_identifiers.get("product_unique_id") else ""
-        )
+        product_unique_id = response.css(website_identifiers.get("product_unique_id", "")).getall()
+        item["product_unique_id"] = "".join(product_unique_id).strip() if product_unique_id else ""
 
         item["product_brand_name"] = (
             (response.css(website_identifiers["product_brand_name"]).get(default="") or "").strip()
@@ -90,10 +88,10 @@ class AutomatedScraper(scrapy.Spider):
             if website_identifiers.get("product_description") else "").split()
         )
 
-        item["product_price"] = (
-            "".join(list(set(response.css(website_identifiers["product_price"]).getall()))[0]).strip()
-            if website_identifiers.get("product_price") else ""
-        )
+        product_prices = list(set(response.css(website_identifiers.get("product_price", "")).getall()))
+
+        item["product_price"] = product_prices[0].strip() if product_prices else ""
+
 
         item["product_images"] = (
             [response.urljoin(img) for img in response.css(website_identifiers["product_images"]).getall()]
@@ -104,7 +102,7 @@ class AutomatedScraper(scrapy.Spider):
 
         def extract_with_fallback(response, selector_or_value):
             if isinstance(selector_or_value, str) and "::" in selector_or_value:
-                return " ".join(" ".join(response.css(selector_or_value).getall()).split()).strip()  # Ensure proper spacing
+                return (" ".join(" ".join(response.css(selector_or_value).getall()).split()).strip()).split(" ")[-1]
             return selector_or_value
 
 
