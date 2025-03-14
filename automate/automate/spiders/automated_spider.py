@@ -9,7 +9,7 @@ from pathlib import Path
 class AutomatedScraper(scrapy.Spider):
     name = "automate"
 
-    start_urls = ["https://www.callawaygolf.com/golf-clubs/drivers/drivers-2025-elyte.html"]
+    start_urls = ["https://www.scottycameron.com/store/009m-masterful-carbon-peace-surfer"]
 
     visited_links = set()
 
@@ -73,10 +73,12 @@ class AutomatedScraper(scrapy.Spider):
         item["product_url"] = eval(website_identifiers.get("product_url", ""))
         item["product_id"] = eval(website_identifiers.get("product_id", ""))
 
-        item["product_name"] = (
-            " ".join(("".join(response.css(website_identifiers["product_name"]).getall())).split()).strip()
+        product_name = " ".join(("".join(response.css(website_identifiers["product_name"]).getall())).split()).strip() \
             if website_identifiers.get("product_name") else ""
-        )
+
+        seen = set()
+        item["product_name"] = " ".join([word for word in product_name.split() if not (word in seen or seen.add(word))])
+
 
         product_unique_id_selector = website_identifiers.get("product_unique_id", "")
         if product_unique_id_selector != "":

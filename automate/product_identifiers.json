@@ -826,5 +826,143 @@
         },
         "product_category": "Apparel",
         "product_subcategory": "nav[aria-label='breadcrumb'] ol li a span::text"
+    },
+    "www.awaytravel.com": {
+        "loads_with_js": false,
+        "site_name": "Away Travel",
+        "product_page_validator": "div.summary-container",
+        "product_id": "response.url.split('/')[-1]",
+        "product_url": "response.url",
+        "product_unique_id": "",
+        "product_brand_name": "",
+        "product_name": "div.buy_box_head_titleBox__fWKJi h1::text",
+        "product_price": "buy_box_head_priceBox__3UpUR span::text",
+        "product_images": "div.swiper-wrapper img::attr(src)",
+        "product_description": "div.product_info_desktop_tabPanelLeftContent__pmhUY *::text",
+        "product_country": {
+            "country_id": "239",
+            "country_name": "United States",
+            "country_code": "US",
+            "currency": "USD",
+            "currency_symbol": "$",
+            "mobile_code": "+1"
+        },
+        "product_category": "Apparel",
+        "product_subcategory": "ul.breadcrumbs_wrapper__MjDlv.breadcrumbs_wrapperOnPdp__WMDb1 *::text"
+    },
+    "www.calpaktravel.com": {
+        "loads_with_js": false,
+        "site_name": "Calpak Travel",
+        "product_page_validator": "main.pdp__info",
+        "product_id": "response.url.split('/')[-1]",
+        "product_url": "response.url",
+        "product_unique_id": "",
+        "product_brand_name": "",
+        "product_name": "h1.pdp__title::text",
+        "product_price": "div.pdp__price b::text",
+        "product_images": "div.pdp__gallery.slider img::attr(src)",
+        "product_description": "div#acordion-description *::text",
+        "product_country": {
+            "country_id": "239",
+            "country_name": "United States",
+            "country_code": "US",
+            "currency": "USD",
+            "currency_symbol": "$",
+            "mobile_code": "+1"
+        },
+        "product_category": "Apparel",
+        "product_subcategory": "ul.pdp__breadcrumbs li *::text"
+    },
+    "www.eaglecreek.com": {
+        "loads_with_js": false,
+        "site_name": "Eagle Creek",
+        "product_page_validator": "div.product.grid",
+        "product_id": "response.url.split('/')[-1]",
+        "product_url": "response.url",
+        "product_unique_id": "",
+        "product_brand_name": "",
+        "product_name": "div.product h1.product__title::text",
+        "product_price": "div.product span.price-item.price-item--regular::text",
+        "product_images": "div.product__media-thumbnail-cell img::attr(src)",
+        "product_description": "div.product__description *::text",
+        "product_country": {
+            "country_id": "239",
+            "country_name": "United States",
+            "country_code": "US",
+            "currency": "USD",
+            "currency_symbol": "$",
+            "mobile_code": "+1"
+        },
+        "product_category": "Apparel",
+        "product_subcategory": ""
+    },
+    "www.briggs-riley.com": {
+        "loads_with_js": false,
+        "site_name": "Briggs Riley",
+        "product_page_validator": "div.product-block",
+        "product_id": "response.url.split('/')[-1]",
+        "product_url": "response.url",
+        "product_unique_id": "",
+        "product_brand_name": "div.product-block div.product-single__vendor a::text",
+        "product_name": "h1.h2.product-single__title::text",
+        "product_price": "span[data-product-price]::text",
+        "product_images": "div.product__thumbs--scroller img::attr(src)",
+        "product_description": "div#tab__description p::text",
+        "product_country": {
+            "country_id": "239",
+            "country_name": "United States",
+            "country_code": "US",
+            "currency": "USD",
+            "currency_symbol": "$",
+            "mobile_code": "+1"
+        },
+        "product_category": "Apparel",
+        "product_subcategory": "nav.breadcrumb *::text"
+    },
+    "www.antler.co.uk": {
+        "loads_with_js": false,
+        "site_name": "Antler",
+        "product_page_validator": "div.product__info-wrapper.grid__item",
+        "product_id": "response.url.split('/')[-1]",
+        "product_url": "response.url",
+        "product_unique_id": "",
+        "product_brand_name": "",
+        "product_name": "div.product__title h1::text",
+        "product_price": "span.price-item span.money::text",
+        "product_images": "ul.product__media-list img::attr(src)",
+        "product_description": "div.full-description p::text",
+        "product_country": {
+            "country_id": "236",
+            "country_name": "United Kingdom",
+            "country_code": "GB",
+            "currency": "GBP",
+            "currency_symbol": "£",
+            "mobile_code": "+44"
+        },
+        "product_category": "Luggage",
+        "product_subcategory": ""
+    },
+    "www.ricardobeverlyhills.com": {
+        "loads_with_js": false,
+        "site_name": "Ricardo Beverly Hills",
+        "product_page_validator": "div.product__section-container",
+        "product_id": "response.url.split('/')[-1]",
+        "product_url": "response.url",
+        "product_unique_id": "span#variantSku::text",
+        "product_brand_name": "",
+        "product_name": "h1.product__section-title.product-title::text",
+        "product_price": "span.price-item.price-item--regular--sale::text",
+        "product_images": "div.image-thumbnail.product-single__thumbnails-item.carousel-cell img::attr(src)",
+        "product_description": "div.product__section--desc.product__description-container p::text",
+        "product_country": {
+            "country_id": "239",
+            "country_name": "United States",
+            "country_code": "US",
+            "currency": "USD",
+            "currency_symbol": "$",
+            "mobile_code": "+1"
+        },
+        "product_category": "Luggage",
+        "product_subcategory": ""
     }
 }
