@@ -9,7 +9,7 @@ from pathlib import Path
 class AutomatedScraper(scrapy.Spider):
     name = "automate"
 
-    start_urls = ["https://www.scottycameron.com/store/009m-masterful-carbon-peace-surfer"]
+    start_urls = ["https://www.uniqlo.com/in/en/products/E477556-000?colorCode=COL69&sizeCode=SMA003"]
 
     visited_links = set()
 

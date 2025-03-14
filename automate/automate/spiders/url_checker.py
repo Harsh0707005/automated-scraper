@@ -16,7 +16,8 @@ class UrlCheckerSpider(scrapy.Spider):
             reader = csv.reader(csvfile)
             for row in reader:
                 url = row[3].strip()
-                if re.match(r'^(https?:\/\/)?([\w\.-]+)\.[a-z]{2,}$', url):
+                status = row[8].strip()
+                if re.match(r'^(https?:\/\/)?([\w\.-]+)\.[a-z]{2,}$', url) and status=="Not strated":
                     if not url.startswith("http"):
                         url = "https://" + url
                     yield scrapy.Request(url=url, callback=self.parse, errback=self.handle_failure, dont_filter=True)

@@ -964,5 +964,120 @@
         },
         "product_category": "Luggage",
         "product_subcategory": ""
+    },
+    "www.taylormadegolf.com": {
+        "loads_with_js": false,
+        "site_name": "TaylorMade",
+        "product_page_validator": "h1.product-name::text",
+        "product_id": "response.url.split('/')[-1]",
+        "product_url": "response.url",
+        "product_unique_id": "",
+        "product_brand_name": "",
+        "product_name": "h1.product-name::text",
+        "product_price": "span.sales span.value::text",
+        "product_images": "div.primary-images-wrapper img::attr(src)",
+        "product_description": "p.short-description *::text",
+        "product_country": {
+            "country_id": "239",
+            "country_name": "United States",
+            "country_code": "US",
+            "currency": "USD",
+            "currency_symbol": "$",
+            "mobile_code": "+1"
+        },
+        "product_category": "Apparel",
+        "product_subcategory": ""
+    },
+    "volvik.com": {
+        "loads_with_js": false,
+        "site_name": "Volvik",
+        "product_page_validator": "div.product",
+        "product_id": "response.url.split('/')[-1]",
+        "product_url": "response.url",
+        "product_unique_id": "",
+        "product_brand_name": "",
+        "product_name": "h1.product_title::text",
+        "product_price": "span.woocommerce-Price-amount.amount *::text",
+        "product_images": "div.woocommerce-product-gallery img::attr(src)",
+        "product_description": "div.woocommerce-product-details__short-description *::text",
+        "product_country": {
+            "country_id": "239",
+            "country_name": "United States",
+            "country_code": "US",
+            "currency": "USD",
+            "currency_symbol": "$",
+            "mobile_code": "+1"
+        },
+        "product_category": "Apparel",
+        "product_subcategory": ""
+    },
+    "www.esteelauder.com": {
+        "loads_with_js": false,
+        "site_name": "Estee Lauder",
+        "product_page_validator": "div.elc-product-full",
+        "product_id": "response.url.split('/')[-1]",
+        "product_url": "response.url",
+        "product_unique_id": "",
+        "product_brand_name": "",
+        "product_name": "span.elc-product-display-name-link-subheader *::text",
+        "product_price": "div[data-test-id='price_formatted'] h4::text",
+        "product_images": "div.slick-slider img::attr(src)",
+        "product_description": "div.elc-label-slide-content *::text",
+        "product_country": {
+            "country_id": "239",
+            "country_name": "United States",
+            "country_code": "US",
+            "currency": "USD",
+            "currency_symbol": "$",
+            "mobile_code": "+1"
+        },
+        "product_category": "Apparel",
+        "product_subcategory": "ol.elc-breadcrumbs *::text"
+    },
+    "dieselindia.com": {
+        "loads_with_js": false,
+        "site_name": "Diesel India",
+        "product_page_validator": "div.product",
+        "product_id": "response.url.split('/')[-1]",
+        "product_url": "response.url",
+        "product_unique_id": "",
+        "product_brand_name": "",
+        "product_name": "h1.product__title::text",
+        "product_price": "span.product__price--effective *::text",
+        "product_images": "div.image-gallery img::attr(src)",
+        "product_description": "div.product-long-description *::text",
+        "product_country": {
+            "country_id": "102",
+            "country_name": "India",
+            "country_code": "IN",
+            "currency": "INR",
+            "currency_symbol": "₹",
+            "mobile_code": "+91"
+        },
+        "product_category": "Apparel",
+        "product_subcategory": "div.breadcrumb-inner-container.custom-inter *::text"
+    },
+    "www.sk-ii.com": {
+        "loads_with_js": false,
+        "site_name": "SK-II",
+        "product_page_validator": "div.productView ",
+        "product_id": "response.url.split('/')[-1]",
+        "product_url": "response.url",
+        "product_unique_id": "",
+        "product_brand_name": "",
+        "product_name": "h1.productView-title::text",
+        "product_price": "span.price-min *::text",
+        "product_images": "div.productView-images img::attr(src)",
+        "product_description": "div.productView-product *::text",
+        "product_country": {
+            "country_id": "239",
+            "country_name": "United States",
+            "country_code": "US",
+            "currency": "USD",
+            "currency_symbol": "$",
+            "mobile_code": "+1"
+        },
+        "product_category": "Cosmetics",
+        "product_subcategory": ""
     }
 }
