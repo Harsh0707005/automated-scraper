@@ -9,7 +9,7 @@ from pathlib import Path
 class AutomatedScraper(scrapy.Spider):
     name = "automate"
 
-    start_urls = ["https://shop.frankfurt-airport.com/en-US/product/absolut-vodka-citron-40-1l_40a99a4f3f8bcded"]
+    start_urls = ["https://www.callawaygolf.com/golf-clubs/drivers/drivers-2025-elyte.html"]
 
     visited_links = set()
 
@@ -58,7 +58,10 @@ class AutomatedScraper(scrapy.Spider):
             return 
         website_identifiers = self.identifiers[urlparse(response.url).netloc]
 
-        if not (response.css(website_identifiers.get("product_page_validator", ""))):
+        try:
+            if not (response.css(website_identifiers.get("product_page_validator", ""))):
+                return
+        except:
             return
 
         with open("product_urls.log", "a") as f:
@@ -75,8 +78,13 @@ class AutomatedScraper(scrapy.Spider):
             if website_identifiers.get("product_name") else ""
         )
 
-        product_unique_id = response.css(website_identifiers.get("product_unique_id", "")).getall()
-        item["product_unique_id"] = "".join(product_unique_id).strip() if product_unique_id else ""
+        product_unique_id_selector = website_identifiers.get("product_unique_id", "")
+        if product_unique_id_selector != "":
+            product_unique_id = response.css(product_unique_id_selector).getall()
+            item["product_unique_id"] = "".join(product_unique_id).strip() if product_unique_id else ""
+        else:
+            item["product_unique_id"] = ""
+
 
         item["product_brand_name"] = (
             (response.css(website_identifiers["product_brand_name"]).get(default="") or "").strip()

@@ -734,5 +734,97 @@
         },
         "product_category": "Duty Free",
         "product_subcategory": ""
+    },
+    "us.dunlopsports.com": {
+        "loads_with_js": false,
+        "site_name": "Dunlo Sports",
+        "product_page_validator": "div.product-detail.product-wrapper",
+        "product_id": "response.url.split('/')[-1]",
+        "product_url": "response.url",
+        "product_unique_id": "",
+        "product_brand_name": "",
+        "product_name": "h1.product-name::text",
+        "product_price": "span.value *::text",
+        "product_images": "div.secondary-images img::attr(src)",
+        "product_description": "div.product-description *::text",
+        "product_country": {
+            "country_id": "239",
+            "country_name": "United States",
+            "country_code": "US",
+            "currency": "USD",
+            "currency_symbol": "$",
+            "mobile_code": "+1"
+        },
+        "product_category": "Apparel",
+        "product_subcategory": "ol.breadcrumb *::text"
+    },
+    "www.footjoy.com": {
+        "loads_with_js": false,
+        "site_name": "Foot Joy",
+        "product_page_validator": "div.product-main-info.clearfix",
+        "product_id": "response.url.split('/')[-1]",
+        "product_url": "response.url",
+        "product_unique_id": "",
+        "product_brand_name": "",
+        "product_name": "h1.product-name::text",
+        "product_price": "span.price-sales *::text",
+        "product_images": "div.product-col-1.product-image-container img::attr(src)",
+        "product_description": "div.overview-container *::text",
+        "product_country": {
+            "country_id": "239",
+            "country_name": "United States",
+            "country_code": "US",
+            "currency": "USD",
+            "currency_symbol": "$",
+            "mobile_code": "+1"
+        },
+        "product_category": "Apparel",
+        "product_subcategory": "ol.breadcrumb-element *::text"
+    },
+    "www.cobragolf.com": {
+        "loads_with_js": false,
+        "site_name": "Cobra Golf",
+        "product_page_validator": "div.product__info-wrapper",
+        "product_id": "response.url.split('/')[-1]",
+        "product_url": "response.url",
+        "product_unique_id": "",
+        "product_brand_name": "",
+        "product_name": "h1.product__title::text",
+        "product_price": "span.price-item.price-item--regular *::text",
+        "product_images": "div.product__media-wrapper img::attr(src)",
+        "product_description": "div.product__info-container p::text",
+        "product_country": {
+            "country_id": "239",
+            "country_name": "United States",
+            "country_code": "US",
+            "currency": "USD",
+            "currency_symbol": "$",
+            "mobile_code": "+1"
+        },
+        "product_category": "Apparel",
+        "product_subcategory": ""
+    },
+    "www.callawaygolf.com": {
+        "loads_with_js": false,
+        "site_name": "Callaway Golf",
+        "product_page_validator": "h1.textStyle_productHeaderTitle::text",
+        "product_id": "response.url.split('/')[-1]",
+        "product_url": "response.url",
+        "product_unique_id": "",
+        "product_brand_name": "",
+        "product_name": "h1.textStyle_productHeaderTitle::text",
+        "product_price": "span.textStyle_price-lg *::text",
+        "product_images": "div[data-testid='image-thumbnails'] img::attr(src)",
+        "product_description": "div.textStyle_paragraph *::text",
+        "product_country": {
+            "country_id": "239",
+            "country_name": "United States",
+            "country_code": "US",
+            "currency": "USD",
+            "currency_symbol": "$",
+            "mobile_code": "+1"
+        },
+        "product_category": "Apparel",
+        "product_subcategory": "nav[aria-label='breadcrumb'] ol li a span::text"
     }
 }
