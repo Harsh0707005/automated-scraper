@@ -45,29 +45,6 @@
         "product_category": "Apparel",
         "product_subcategory": "fttb"
     },
-    "ba-sh.com": {
-        "loads_with_js": false,
-        "site_name": "Ba-sh",
-        "product_page_validator": "div.container-Product--pageVertical_top",
-        "product_id": "response.url.split('/')[-1]",
-        "product_url": "response.url",
-        "product_unique_id": "",
-        "product_brand_name": "",
-        "product_name": "h1.Product-name::text",
-        "product_price": "div.Product-price div span.Product-priceNew::text",
-        "product_images": "div.Product-headWrapper img::attr(src)",
-        "product_description": "div#panel-description *::text",
-        "product_country": {
-            "country_id": "77",
-            "country_name": "French Guiana",
-            "country_code": "GF",
-            "currency": "EUR",
-            "currency_symbol": "€",
-            "mobile_code": "+000"
-        },
-        "product_category": "Apparel",
-        "product_subcategory": "span.Product-category::text"
-    },
     "www.maybelline.com": {
         "loads_with_js": false,
         "site_name": "Maybelline",
@@ -76,10 +53,10 @@
         "product_url": "response.url",
         "product_unique_id": "",
         "product_brand_name": "",
-        "product_name": "span.product__header-name::text",
+        "product_name": "div.product__header span.product__header-name::text",
         "product_price": "div.product__header-price::text",
-        "product_images": "div.Product-headWrapper img::attr(src)",
-        "product_description": "div.accordion__content *::text",
+        "product_images": "ul.product__gallery-list img::attr(src)",
+        "product_description": "accordion.product__description *::text",
         "product_country": {
             "country_id": "77",
             "country_name": "French Guiana",
@@ -102,7 +79,7 @@
         "product_name": "h1.product-title *::text",
         "product_price": "price-list.price-list--product *::text",
         "product_images": ".product-gallery__carousel img::attr(src)",
-        "product_description": "div.product-info__block-item *::text",
+        "product_description": "div.accordion__content p::text",
         "product_country": {
             "country_id": "102",
             "country_name": "India",
@@ -123,7 +100,7 @@
         "product_unique_id": "",
         "product_brand_name": "",
         "product_name": "div.product__title>h1::text",
-        "product_price": "span.price-item *::text",
+        "product_price": "div.price__regular span.money::text",
         "product_images": "ul.product__media-list img::attr(src)",
         "product_description": "div#productDetails *::text",
         "product_country": {

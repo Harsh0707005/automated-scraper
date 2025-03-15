@@ -4,12 +4,13 @@ import json
 from automate.items import AutomateItem
 import sys
 from pathlib import Path
+import re
 
 
 class AutomatedScraper(scrapy.Spider):
     name = "automate"
 
-    start_urls = ["https://www.uniqlo.com/in/en/products/E477556-000?colorCode=COL69&sizeCode=SMA003"]
+    start_urls = ["https://www.lacoste.in"]
 
     visited_links = set()
 
@@ -73,11 +74,11 @@ class AutomatedScraper(scrapy.Spider):
         item["product_url"] = eval(website_identifiers.get("product_url", ""))
         item["product_id"] = eval(website_identifiers.get("product_id", ""))
 
-        product_name = " ".join(("".join(response.css(website_identifiers["product_name"]).getall())).split()).strip() \
-            if website_identifiers.get("product_name") else ""
+        product_name = " ".join(
+            sorted(set(" ".join(response.css(website_identifiers["product_name"]).getall()).split()))
+        ).strip() if website_identifiers.get("product_name") else ""
 
-        seen = set()
-        item["product_name"] = " ".join([word for word in product_name.split() if not (word in seen or seen.add(word))])
+        item["product_name"] = product_name
 
 
         product_unique_id_selector = website_identifiers.get("product_unique_id", "")
@@ -98,9 +99,18 @@ class AutomatedScraper(scrapy.Spider):
             if website_identifiers.get("product_description") else "").split()
         )
 
+        def extract_price(text):
+            match = re.search(r'([₹$€£¥])?\s*([\d,]*\.?\d+)', text)
+            if match:
+                currency = match.group(1) or ""
+                price = match.group(2).replace(",", "")
+                return f"{currency}{price}"
+            return ""
+
         product_prices = list(set(response.css(website_identifiers.get("product_price", "")).getall()))
 
-        item["product_price"] = product_prices[0].strip() if product_prices else ""
+        # item["product_price"] = re.sub(r"[^\d.]", "", product_prices[0].strip()) if product_prices else ""
+        item["product_price"] = extract_price(product_prices[0] if product_prices else "")
 
 
         item["product_images"] = (
@@ -119,4 +129,6 @@ class AutomatedScraper(scrapy.Spider):
         item["product_category"] = extract_with_fallback(response, website_identifiers.get("product_category", ""))
         item["product_subcategory"] = extract_with_fallback(response, website_identifiers.get("product_subcategory", ""))
         Path("abc.html").write_text(item["product_id"] + response.text)
-        yield item 
+        # if item["product_price"] != "" and item["product_name"] != "" and item["product_description"] != "":
+            # yield item 
+        yield item
