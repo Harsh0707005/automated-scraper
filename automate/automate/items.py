@@ -15,3 +15,4 @@ class AutomateItem(scrapy.Item):
     product_country = scrapy.Field()
     product_subcategory = scrapy.Field()
     product_category = scrapy.Field()
+    website_logo = scrapy.Field()

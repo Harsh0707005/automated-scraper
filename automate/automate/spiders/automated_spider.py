@@ -10,7 +10,7 @@ import re
 class AutomatedScraper(scrapy.Spider):
     name = "automate"
 
-    start_urls = ["https://www.lacoste.in"]
+    start_urls = ["https://www.bensherman.com"]
 
     visited_links = set()
 
@@ -100,16 +100,15 @@ class AutomatedScraper(scrapy.Spider):
         )
 
         def extract_price(text):
-            match = re.search(r'([₹$€£¥])?\s*([\d,]*\.?\d+)', text)
+            match = re.search(r'([₹$€£¥])?\s*([\d,]*\.?\d+)\s*([₹$€£¥])?', text)
             if match:
-                currency = match.group(1) or ""
+                currency = match.group(1) or match.group(3) or ""
                 price = match.group(2).replace(",", "")
                 return f"{currency}{price}"
             return ""
 
         product_prices = list(set(response.css(website_identifiers.get("product_price", "")).getall()))
 
-        # item["product_price"] = re.sub(r"[^\d.]", "", product_prices[0].strip()) if product_prices else ""
         item["product_price"] = extract_price(product_prices[0] if product_prices else "")
 
 
@@ -128,6 +127,13 @@ class AutomatedScraper(scrapy.Spider):
 
         item["product_category"] = extract_with_fallback(response, website_identifiers.get("product_category", ""))
         item["product_subcategory"] = extract_with_fallback(response, website_identifiers.get("product_subcategory", ""))
+
+        favicon = response.css('link[rel="icon"]::attr(href), link[rel="shortcut icon"]::attr(href)').get()
+        if favicon:
+            item["website_logo"] = response.urljoin(favicon)
+        else:
+            item["website_logo"] = ""
+
         Path("abc.html").write_text(item["product_id"] + response.text)
         # if item["product_price"] != "" and item["product_name"] != "" and item["product_description"] != "":
             # yield item 

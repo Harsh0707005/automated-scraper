@@ -22,52 +22,6 @@
         "product_category": "Apparel",
         "product_subcategory": "fttb"
     },
-    "www.lacoste.in": {
-        "loads_with_js": true,
-        "site_name": "Lacoste",
-        "product_page_validator": "div.product-main-container",
-        "product_id": "response.url.split('/')[-1]",
-        "product_url": "response.url",
-        "product_unique_id": "",
-        "product_brand_name": "",
-        "product_name": "h1.page-title span::text",
-        "product_price": "span.price::text",
-        "product_images": "div.fotorama__nav__shaft img::attr(src)",
-        "product_description": "div.product-description *::text",
-        "product_country": {
-            "country_id": "102",
-            "country_name": "India",
-            "country_code": "IN",
-            "currency": "INR",
-            "currency_symbol": "₹",
-            "mobile_code": "+91"
-        },
-        "product_category": "Apparel",
-        "product_subcategory": "fttb"
-    },
-    "www.maybelline.com": {
-        "loads_with_js": false,
-        "site_name": "Maybelline",
-        "product_page_validator": "div.product",
-        "product_id": "response.url.split('/')[-1]",
-        "product_url": "response.url",
-        "product_unique_id": "",
-        "product_brand_name": "",
-        "product_name": "div.product__header span.product__header-name::text",
-        "product_price": "div.product__header-price::text",
-        "product_images": "ul.product__gallery-list img::attr(src)",
-        "product_description": "accordion.product__description *::text",
-        "product_country": {
-            "country_id": "77",
-            "country_name": "French Guiana",
-            "country_code": "GF",
-            "currency": "EUR",
-            "currency_symbol": "€",
-            "mobile_code": "+000"
-        },
-        "product_category": "Apparel",
-        "product_subcategory": "nav.breadcrumbs li *::text"
-    },
     "www.clubmonaco.com": {
         "loads_with_js": false,
         "site_name": "Club Monaco",
@@ -215,7 +169,7 @@
         "product_unique_id": "div.sku-name *::text",
         "product_brand_name": "",
         "product_name": "h1.page-title *::text",
-        "product_price": "div.product-info-price *::text",
+        "product_price": "div.product-info-price span.price::text",
         "product_images": "div#gallery-instance img::attr(src)",
         "product_description": "div.product-info-descriptions div.product.description *::text",
         "product_country": {
@@ -262,7 +216,7 @@
         "product_brand_name": "",
         "product_name": "h1.page-title span.base::text",
         "product_price": "span.price-wrapper span.price::text",
-        "product_images": "div.mcs-item img::attr(src)",
+        "product_images": "div.MagicToolboxSelectorsContainer img::attr(src)",
         "product_description": "div.short-description div.value::text",
         "product_country": {
             "country_id": "239",
