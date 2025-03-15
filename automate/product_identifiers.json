@@ -8,7 +8,7 @@
         "product_unique_id": "",
         "product_brand_name": "",
         "product_name": "h1.product-title::text",
-        "product_price": ".product-info__block-list price-list.price-list:not([style*='display:none']):not([style*='display: none']):not([hidden]) *::text",
+        "product_price": "sale-price::text",
         "product_images": "product-gallery img::attr(src)",
         "product_description": "div.prose *::text",
         "product_country": {
