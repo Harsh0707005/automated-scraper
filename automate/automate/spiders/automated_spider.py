@@ -10,7 +10,7 @@ import re
 class AutomatedScraper(scrapy.Spider):
     name = "automate"
 
-    start_urls = ["https://www.bensherman.com"]
+    start_urls = ["https://www.benhogangolf.com"]
 
     visited_links = set()
 
@@ -108,8 +108,14 @@ class AutomatedScraper(scrapy.Spider):
             return ""
 
         product_prices = list(set(response.css(website_identifiers.get("product_price", "")).getall()))
+        product_price = ""
 
-        item["product_price"] = extract_price(product_prices[0] if product_prices else "")
+        for price in product_prices:
+            if price.strip() and re.search(r'\d', price):
+                product_price = price
+                break
+
+        item["product_price"] = extract_price(product_price)
 
 
         item["product_images"] = (
@@ -135,6 +141,6 @@ class AutomatedScraper(scrapy.Spider):
             item["website_logo"] = ""
 
         Path("abc.html").write_text(item["product_id"] + response.text)
-        if item["product_price"] != "" and item["product_name"] != "" and item["product_description"] != "":
-            yield item 
+        # if item["product_price"] != "" and item["product_name"] != "" and item["product_description"] != "":
+        #     yield item 
         yield item

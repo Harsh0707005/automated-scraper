@@ -8,7 +8,7 @@
         "product_unique_id": "",
         "product_brand_name": "",
         "product_name": "h1.product-title::text",
-        "product_price": "sale-price::text",
+        "product_price": "div.product-info__block-item sale-price *::text",
         "product_images": "product-gallery img::attr(src)",
         "product_description": "div.prose *::text",
         "product_country": {
@@ -31,7 +31,7 @@
         "product_unique_id": "",
         "product_brand_name": "",
         "product_name": "h1.product-title *::text",
-        "product_price": "price-list.price-list--product *::text",
+        "product_price": "div.product-info__block-item sale-price *::text",
         "product_images": ".product-gallery__carousel img::attr(src)",
         "product_description": "div.accordion__content p::text",
         "product_country": {
