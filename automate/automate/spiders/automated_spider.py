@@ -141,6 +141,6 @@ class AutomatedScraper(scrapy.Spider):
             item["website_logo"] = ""
 
         Path("abc.html").write_text(item["product_id"] + response.text)
-        # if item["product_price"] != "" and item["product_name"] != "" and item["product_description"] != "":
-        #     yield item 
-        yield item
+        if item["product_price"] != "" and item["product_name"] != "" and item["product_description"] != "":
+            yield item 
+        # yield item
