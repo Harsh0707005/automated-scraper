@@ -10,7 +10,7 @@ import re
 class AutomatedScraper(scrapy.Spider):
     name = "automate"
 
-    start_urls = ["https://www.benhogangolf.com"]
+    start_urls = ["https://www.bang-olufsen.com/en/int/speakers/beosound-2"]
 
     visited_links = set()
 
@@ -140,7 +140,7 @@ class AutomatedScraper(scrapy.Spider):
         else:
             item["website_logo"] = ""
 
-        Path("abc.html").write_text(item["product_id"] + response.text)
+        # Path("abc.html").write_text(item["product_id"] + response.text)
         if item["product_price"] != "" and item["product_name"] != "" and item["product_description"] != "":
             yield item 
         # yield item
