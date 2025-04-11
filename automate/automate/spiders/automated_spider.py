@@ -10,7 +10,7 @@ import re
 class AutomatedScraper(scrapy.Spider):
     name = "automate"
 
-    start_urls = ["https://www.bang-olufsen.com/en/int/speakers/beosound-2"]
+    start_urls = ["https://shop.frankfurt-airport.com"]
 
     visited_links = set()
 
@@ -32,7 +32,7 @@ class AutomatedScraper(scrapy.Spider):
         open("discovered_urls.log", "w").close()
 
     async def parse(self, response):
-
+        # Path("abc.html").write_text(response.url + response.text)
         async for scraped_item in self.is_product_page(response):
             yield scraped_item
 
@@ -68,6 +68,13 @@ class AutomatedScraper(scrapy.Spider):
         with open("product_urls.log", "a") as f:
             f.write(response.url + "\n")
 
+        def clean_text(text):
+            text = re.sub(r"<[^>]*>", "", text)
+            text = re.sub(r"[{}]", "", text)
+            text = " ".join(text.split())
+            return text.strip()
+
+
         item = AutomateItem()
 
         item["site_name"] = website_identifiers["site_name"]
@@ -78,7 +85,7 @@ class AutomatedScraper(scrapy.Spider):
             sorted(set(" ".join(response.css(website_identifiers["product_name"]).getall()).split()))
         ).strip() if website_identifiers.get("product_name") else ""
 
-        item["product_name"] = product_name
+        item["product_name"] = clean_text(product_name)
 
 
         product_unique_id_selector = website_identifiers.get("product_unique_id", "")
@@ -89,21 +96,21 @@ class AutomatedScraper(scrapy.Spider):
             item["product_unique_id"] = ""
 
 
-        item["product_brand_name"] = (
+        item["product_brand_name"] = clean_text(
             (response.css(website_identifiers["product_brand_name"]).get(default="") or "").strip()
             if website_identifiers.get("product_brand_name") else ""
         )
 
-        item["product_description"] = " ".join((
+        item["product_description"] = clean_text(" ".join((
             "".join(response.css(website_identifiers["product_description"]).getall()).strip()
             if website_identifiers.get("product_description") else "").split()
-        )
+        ))
 
         def extract_price(text):
-            match = re.search(r'([₹$€£¥])?\s*([\d,]*\.?\d+)\s*([₹$€£¥])?', text)
+            match = re.search(r'([₹$€£¥])?\s*([\d\s,]*\.?\d+)\s*([₹$€£¥])?', text)
             if match:
                 currency = match.group(1) or match.group(3) or ""
-                price = match.group(2).replace(",", "")
+                price = match.group(2).replace(",", "").replace(" ", "")
                 return f"{currency}{price}"
             return ""
 
@@ -128,7 +135,7 @@ class AutomatedScraper(scrapy.Spider):
         def extract_with_fallback(response, selector_or_value):
             if isinstance(selector_or_value, str) and "::" in selector_or_value:
                 return (" ".join(" ".join(response.css(selector_or_value).getall()).split()).strip()).split(" ")[-1]
-            return selector_or_value
+            return clean_text(selector_or_value)
 
 
         item["product_category"] = extract_with_fallback(response, website_identifiers.get("product_category", ""))
@@ -140,7 +147,7 @@ class AutomatedScraper(scrapy.Spider):
         else:
             item["website_logo"] = ""
 
-        # Path("abc.html").write_text(item["product_id"] + response.text)
-        if item["product_price"] != "" and item["product_name"] != "" and item["product_description"] != "":
+        Path("abc.html").write_text(response.url + response.text)
+        if item["product_price"] != "" and item["product_name"] != "" and item["product_description"] != "" and item["product_url"] != "":
             yield item 
         # yield item
