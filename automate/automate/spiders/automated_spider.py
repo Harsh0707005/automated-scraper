@@ -10,7 +10,7 @@ import re
 class AutomatedScraper(scrapy.Spider):
     name = "automate"
 
-    start_urls = ["https://shop.frankfurt-airport.com"]
+    start_urls = ["https://www.ripcurl.com/us/eddie-would-go-the-bay-tee-0vhmte.html?754=1732"]
 
     visited_links = set()
 
@@ -106,11 +106,15 @@ class AutomatedScraper(scrapy.Spider):
             if website_identifiers.get("product_description") else "").split()
         ))
 
-        def extract_price(text):
+        item["product_country"] = website_identifiers.get("product_country", "")
+
+        def extract_price(text, country):
             match = re.search(r'([₹$€£¥])?\s*([\d\s,]*\.?\d+)\s*([₹$€£¥])?', text)
             if match:
                 currency = match.group(1) or match.group(3) or ""
                 price = match.group(2).replace(",", "").replace(" ", "")
+                if not currency:
+                    currency = self.country_currency_map.get(country.upper(), "")
                 return f"{currency}{price}"
             return ""
 
@@ -122,7 +126,7 @@ class AutomatedScraper(scrapy.Spider):
                 product_price = price
                 break
 
-        item["product_price"] = extract_price(product_price)
+        item["product_price"] = extract_price(product_price, website_identifiers.get("product_country", ""))
 
 
         item["product_images"] = (
@@ -130,12 +134,21 @@ class AutomatedScraper(scrapy.Spider):
             if website_identifiers.get("product_images") else []
         )
 
-        item["product_country"] = website_identifiers.get("product_country", "")
 
         def extract_with_fallback(response, selector_or_value):
             if isinstance(selector_or_value, str) and "::" in selector_or_value:
                 return (" ".join(" ".join(response.css(selector_or_value).getall()).split()).strip()).split(" ")[-1]
             return clean_text(selector_or_value)
+        
+        def get_numeric_price(price_str):
+            match = re.search(r'([\d\s,]*\.?\d+)', price_str)
+            if match:
+                try:
+                    return float(match.group(1).replace(",", "").replace(" ", ""))
+                except:
+                    return 0.0
+            return 0.0
+
 
 
         item["product_category"] = extract_with_fallback(response, website_identifiers.get("product_category", ""))
@@ -148,6 +161,12 @@ class AutomatedScraper(scrapy.Spider):
             item["website_logo"] = ""
 
         Path("abc.html").write_text(response.url + response.text)
-        if item["product_price"] != "" and item["product_name"] != "" and item["product_description"] != "" and item["product_url"] != "":
+        if (
+            item["product_price"] != "" 
+            and get_numeric_price(item["product_price"]) > 0
+            and item["product_name"] != "" 
+            and item["product_description"] != "" 
+            and item["product_url"] != ""
+        ):
             yield item 
         # yield item

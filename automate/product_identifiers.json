@@ -237,8 +237,8 @@
         "product_url": "response.url",
         "product_unique_id": "",
         "product_brand_name": "",
-        "product_name": "h1.page-title span.base::text",
-        "product_price": "span.price-wrapper span.price::text",
+        "product_name": "div.product-info-top h1.page-title span.base::text",
+        "product_price": "span.price::text",
         "product_images": "div.MagicToolboxSelectorsContainer img::attr(src)",
         "product_description": "div.short-description div.value::text",
         "product_country": {
