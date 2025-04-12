@@ -28,8 +28,11 @@ class AutomatedScraper(scrapy.Spider):
         super().__init__(*args, **kwargs)
         with open("product_identifiers.json", "r") as f:
             self.identifiers = json.load(f)
+        with open("country_data.json", "r") as f:
+            self.country_data = json.load(f)
         open("product_urls.log", "w").close()
         open("discovered_urls.log", "w").close()
+
 
     async def parse(self, response):
         # Path("abc.html").write_text(response.url + response.text)
@@ -108,15 +111,25 @@ class AutomatedScraper(scrapy.Spider):
 
         item["product_country"] = website_identifiers.get("product_country", "")
 
+        def get_country_by_symbol(symbol):
+            for country in self.country_data:
+                if country.get("currency_symbol") == symbol:
+                    return country
+            return None
+
         def extract_price(text, country):
             match = re.search(r'([₹$€£¥])?\s*([\d\s,]*\.?\d+)\s*([₹$€£¥])?', text)
             if match:
                 currency = match.group(1) or match.group(3) or ""
                 price = match.group(2).replace(",", "").replace(" ", "")
+                expected_country = country
                 if not currency:
-                    currency = self.country_currency_map.get(country.upper(), "")
-                return f"{currency}{price}"
-            return ""
+                    currency = country["currency_symbol"]
+                elif currency != country["currency_symbol"]:
+                    expected_country = get_country_by_symbol(currency)
+
+                return (f"{currency}{price}", expected_country)
+            return ("", None)
 
         product_prices = list(set(response.css(website_identifiers.get("product_price", "")).getall()))
         product_price = ""
@@ -126,8 +139,7 @@ class AutomatedScraper(scrapy.Spider):
                 product_price = price
                 break
 
-        item["product_price"] = extract_price(product_price, website_identifiers.get("product_country", ""))
-
+        item["product_price"], item["product_country"] = extract_price(product_price, website_identifiers.get("product_country", ""))
 
         item["product_images"] = (
             [response.urljoin(img) for img in response.css(website_identifiers["product_images"]).getall()]
