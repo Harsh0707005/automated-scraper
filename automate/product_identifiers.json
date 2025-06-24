@@ -4598,5 +4598,28 @@
         },
         "product_category": "Watches",
         "product_subcategory": ""
+    },
+    "www.pedroshoes.com": {
+        "loads_with_js": false,
+        "site_name": "Pedro",
+        "product_page_validator": "div.description-and-detail.pdp-description.product_detail",
+        "product_id": "response.url.split('/')[-1]",
+        "product_url": "response.url",
+        "product_unique_id": "",
+        "product_brand_name": "Pedro",
+        "product_name": "h1.product-name *::text",
+        "product_price": "div.prices div.price span.price-wrap span.sales *::text",
+        "product_images": "div.carousel-inner.js-carousel-inner img::attr(src)",
+        "product_description": "div#pdp-description p *::text",
+        "product_country": {
+            "country_id": "239",
+            "country_name": "United States",
+            "country_code": "US",
+            "currency": "USD",
+            "currency_symbol": "$",
+            "mobile_code": "+1"
+        },
+        "product_category": "",
+        "product_subcategory": ""
     }
 }
