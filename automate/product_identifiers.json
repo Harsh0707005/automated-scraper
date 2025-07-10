@@ -4621,5 +4621,51 @@
         },
         "product_category": "",
         "product_subcategory": ""
+    },
+    "www.roddandgunn.com": {
+        "loads_with_js": false,
+        "site_name": "Rodd and Gunn",
+        "product_page_validator": "div.product-detail",
+        "product_id": "response.url.split('/')[-1]",
+        "product_url": "response.url",
+        "product_unique_id": "",
+        "product_brand_name": "Rodd and Gunn",
+        "product_name": "div.product-detail div.product-info-top h1.product-name::text",
+        "product_price": "div#product-content div.product-price span.price-sales span.converted-price *::text",
+        "product_images": "div.product-primary-image.pdp-images-container img::attr(src)",
+        "product_description": "div.product-info div.product-details *::text",
+        "product_country": {
+            "country_id": "239",
+            "country_name": "United States",
+            "country_code": "US",
+            "currency": "USD",
+            "currency_symbol": "$",
+            "mobile_code": "+1"
+        },
+        "product_category": "",
+        "product_subcategory": ""
+    },
+    "www.canadagoose.com": {
+        "loads_with_js": false,
+        "site_name": "Rodd and Gunn",
+        "product_page_validator": "div[data-testid='product-view'] div[data-id='product-view-header-holder']",
+        "product_id": "response.url.split('/')[-1]",
+        "product_url": "response.url",
+        "product_unique_id": "",
+        "product_brand_name": "Rodd and Gunn",
+        "product_name": "div[data-id='product-view-product-name'] h1::text",
+        "product_price": "div[data-id='product-view-header-holder'] div[data-id='product-view-product-price'] *::text",
+        "product_images": "div[data-id='carousel-items'] img::attr(src)",
+        "product_description": "p[data-id='product-view-short-description'] *::text",
+        "product_country": {
+            "country_id": "239",
+            "country_name": "United States",
+            "country_code": "US",
+            "currency": "USD",
+            "currency_symbol": "$",
+            "mobile_code": "+1"
+        },
+        "product_category": "",
+        "product_subcategory": ""
     }
 }

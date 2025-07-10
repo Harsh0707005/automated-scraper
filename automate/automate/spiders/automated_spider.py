@@ -10,7 +10,7 @@ import re
 class AutomatedScraper(scrapy.Spider):
     name = "automate"
 
-    start_urls = ["https://www.pedroshoes.com/sg"]
+    start_urls = ["https://www.roddandgunn.com"]
 
     visited_links = set()
 
@@ -82,7 +82,7 @@ class AutomatedScraper(scrapy.Spider):
 
         item["site_name"] = website_identifiers["site_name"]
         item["product_url"] = eval(website_identifiers.get("product_url", ""))
-        item["product_id"] = eval(website_identifiers.get("product_id", ""))
+        item["product_id"] = (eval(website_identifiers.get("product_id", ""))).split("?")[0]
 
         product_name = " ".join(
             sorted(set(" ".join(response.css(website_identifiers["product_name"]).getall()).split()))
